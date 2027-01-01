@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valkyrie GP Roadster — Safe Wood Removal Diagram (Behind the Driver)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-nav {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+    .nav-btn:hover {
+      background: #475569;
+    }
+    .nav-hint {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.16);
+      overflow: hidden;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    @media screen and (max-width: 700px) {
+      body { padding: 8px; gap: 8px; }
+      .top-nav { padding: 8px 10px; }
+      .nav-hint { width: 100%; font-size: 0.74rem; }
+      .card { border-radius: 8px; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; background: #fff; gap: 0; }
+      .card { box-shadow: none; border-radius: 0; width: 100%; max-width: none; }
+      svg { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav no-print" aria-label="Page Navigation">
+    <div class="top-nav-links">
+      <a class="nav-btn" href="index.html">← 3D Designer</a>
+      <a class="nav-btn" href="printable-blueprints.html?design=roadster">📄 1:1 Blueprints</a>
+    </div>
+    <span class="nav-hint">Tip: Pinch to zoom or rotate sideways on phone for finer detail.</span>
+  </nav>
+  <div id="diagram-card" class="card">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760">
+      <defs>
+        <pattern id="red-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#fee2e2" />
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#fca5a5" stroke-width="1.6" />
+        </pattern>
+        <pattern id="green-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="8" height="8" fill="#dcfce7" />
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#86efac" stroke-width="1.5" />
+        </pattern>
+        <pattern id="purple-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="7" height="7" fill="#f3e8ff" />
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#c084fc" stroke-width="1.4" />
+        </pattern>
+        <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+        </marker>
+        <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+        </marker>
+      </defs>
+
+      <!-- Header Banner -->
+      <rect x="0" y="0" width="1100" height="62" fill="#0f172a" />
+      <text x="32" y="29" font-size="20" font-weight="800" fill="#ffffff" letter-spacing="-0.01em">Valkyrie GP Roadster — Safe Wood Removal Behind the Driver</text>
+      <text x="32" y="48" font-size="12" fill="#cbd5e1" font-family="monospace">Goal: Drop bare body (no wheels) from 125 g → 118–120 g (shave 5–7 g) • Keep front nose &amp; rear tungsten solid!</text>
+      <rect x="858" y="16" width="210" height="30" rx="6" fill="#065f46" stroke="#34d399" stroke-width="1.2" />
+      <text x="963" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#d1fae5">TARGET: 118–120 g BARE</text>
+
+      <!-- ================================================================ -->
+      <!-- VIEW 1: SIDE VIEW (Right-Side Up)                                -->
+      <!-- Scale: 1" = 120px | X=0" -> x=130, X=7" -> x=970 | Y=0" -> y=226 -->
+      <!-- ================================================================ -->
+      <text x="32" y="88" font-size="13" font-weight="800" fill="#0f172a">VIEW 1 — SIDE VIEW (Car Right-Side Up)</text>
+      <text x="330" y="88" font-size="11" fill="#64748b">The thickest, safest wood is RIGHT BEHIND the driver (under &amp; along the engine arch)</text>
+
+      <!-- Light vertical guide grid behind side view -->
+      <line x1="130" y1="98" x2="130" y2="236" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="235" y1="98" x2="235" y2="236" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="385" y1="98" x2="385" y2="236" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="400" y1="98" x2="400" y2="236" stroke="#86efac" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="535" y1="98" x2="535" y2="236" stroke="#86efac" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="760" y1="98" x2="760" y2="236" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+      <line x1="970" y1="98" x2="970" y2="236" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3" />
+
+      <!-- Full Roadster Side Silhouette Fill (Gray Base -> Overlain by Color Zones) -->
+      <!-- Wing: (0,0.92)->(0.45,0.92)->(0.75,0.75)->(0.95,0.75) -->
+      <!-- Arch: (0.95,0.75)->(1.75,0.86)->(2.45,0.94)->(3.05,0.88)->(3.45,0.78) -->
+      <!-- Cockpit: (3.45,0.50)->(4.40,0.50)->(4.70,0.625)->(7.00,0.3125) -->
+      <path d="M 130 226 L 130 115.6 L 184 115.6 L 220 136 L 244 136 L 340 122.8 L 424 113.2 L 496 120.4 L 544 132.4 L 544 166 L 658 166 L 694 151 L 970 188.5 L 970 226 Z"
+            fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+
+      <!-- RED NO-GO ZONE: Rear Tungsten Weights (X=0" to 2-1/8" -> x=130 to 385) -->
+      <path d="M 130 226 L 130 115.6 L 184 115.6 L 220 136 L 244 136 L 340 122.8 L 385 117.5 L 385 226 Z"
+            fill="url(#red-hatch)" stroke="#dc2626" stroke-width="1.6" />
+
+      <!-- PURPLE OPTIONAL ZONE: Light Dremel Arch-Top Bevel & Rounding (X=2-1/8" to 3-7/16") -->
+      <path d="M 385 117.5 L 424 113.2 L 496 120.4 L 544 132.4 L 544 146.5 L 496 135.5 L 424 129.0 L 385 132.5 Z"
+            fill="url(#purple-hatch)" stroke="#7e22ce" stroke-width="1.4" stroke-dasharray="4,3" />
+
+      <!-- GREEN SAFE ZONE (SPOT #1): Underside Pocket Under Arch (X=2-1/4" to 3-3/8", depth 3/8"–1/2") -->
+      <rect x="400" y="166" width="135" height="60" fill="url(#green-hatch)" stroke="#15803d" stroke-width="2.2" />
+      <!-- Dashed line showing 3/8" shallow stop inside 1/2" pocket -->
+      <line x1="400" y1="181" x2="535" y2="181" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5,3" />
+
+      <!-- Driver silhouette inside cockpit (X=3-7/16" to 4-3/8") -->
+      <rect x="556" y="152" width="30" height="14" rx="2" fill="#334155" />
+      <circle cx="574" cy="142" r="10.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+      <path d="M 578 137 A 9 9 0 0 1 584 143 L 576 144 Z" fill="#0f172a" />
+      <line x1="628" y1="154" x2="646" y2="164" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+
+      <!-- Re-stroke crisp outer car silhouette on top -->
+      <path d="M 130 226 L 130 115.6 L 184 115.6 L 220 136 L 244 136 L 340 122.8 L 424 113.2 L 496 120.4 L 544 132.4 L 544 166 L 658 166 L 694 151 L 970 188.5 L 970 226 Z"
+            fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" />
+
+      <!-- Factory Axle Slot Notches on Side View -->
+      <rect x="230" y="211" width="10" height="15" fill="#0284c7" stroke="#0369a1" stroke-width="1" />
+      <rect x="755" y="211" width="10" height="15" fill="#0284c7" stroke="#0369a1" stroke-width="1" />
+
+      <!-- Labels for Side View -->
+      <text x="255" y="170" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">NO-GO ZONE</text>
+      <text x="255" y="185" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Rear Tungsten Weights</text>
+      <text x="255" y="198" text-anchor="middle" font-size="9.5" fill="#b91c1c">(KEEP SOLID!)</text>
+
+      <text x="467.5" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">&gt;3/8" SOLID ROOF</text>
+      <text x="467.5" y="197" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">SPOT #1</text>
+      <text x="467.5" y="211" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">3/8"–1/2" deep</text>
+
+      <!-- Callout for Purple Optional Zone -->
+      <line x1="472" y1="120" x2="488" y2="101" stroke="#7e22ce" stroke-width="1.4" />
+      <text x="492" y="104" font-size="10" font-weight="700" fill="#6b21a8">OPTIONAL: Dremel-bevel arch shoulders (~1/8")</text>
+
+      <!-- Callout for Gray Front Leave-Alone Zone -->
+      <text x="835" y="135" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">LEAVE ALONE</text>
+      <text x="835" y="149" text-anchor="middle" font-size="9.5" fill="#64748b">Already thin (5/16" nose)</text>
+      <line x1="835" y1="154" x2="835" y2="169" stroke="#64748b" stroke-width="1.2" marker-end="url(#arrow-dark)" />
+
+      <!-- Cockpit Label -->
+      <text x="602" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">DRIVER</text>
+      <text x="602" y="211" text-anchor="middle" font-size="9.5" font-weight="600" fill="#475569">1/2" floor (keep)</text>
+
+      <!-- Side View Ruler Axis Labels -->
+      <text x="130" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">0"</text>
+      <text x="235" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">7/8" Rear Axle</text>
+      <text x="385" y="246" text-anchor="end" font-size="9.5" fill="#b91c1c">2-1/8"</text>
+      <text x="405" y="246" text-anchor="start" font-size="10" font-weight="700" fill="#15803d">2-1/4"</text>
+      <text x="535" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">3-3/8"</text>
+      <text x="760" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">5-1/4" Front Axle</text>
+      <text x="970" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">7"</text>
+
+      <!-- Divider -->
+      <line x1="32" y1="264" x2="1068" y2="264" stroke="#e2e8f0" stroke-width="1.5" />
+
+      <!-- ================================================================ -->
+      <!-- VIEW 2: BOTTOM VIEW (Upside Down — Exact Drill/Carve Box)        -->
+      <!-- Scale: 1" = 120px | Y center=415 | 1.75" = 210px (310..520)      -->
+      <!-- ================================================================ -->
+      <text x="32" y="290" font-size="13" font-weight="800" fill="#0f172a">VIEW 2 — BOTTOM VIEW (Flip Car Upside Down — Draw This Box &amp; Drill Here)</text>
+
+      <!-- Outer Block Bottom Outline (with chamfered 1.00" flat front nose) -->
+      <polygon points="130,310 805,310 970,355 970,475 805,520 130,520" fill="#f8fafc" stroke="#0f172a" stroke-width="2.4" />
+
+      <!-- Solid Outer Rail Shading (Top & Bottom 5/16" Strips across carving zone) -->
+      <rect x="400" y="310" width="135" height="37.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+      <rect x="400" y="482.5" width="135" height="37.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+      <text x="467.5" y="332" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">5/16" SOLID RAIL (KEEP)</text>
+      <text x="467.5" y="505" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">5/16" SOLID RAIL (KEEP)</text>
+
+      <!-- RED NO-GO ZONE (Rear Tungsten X=0" to 2-1/8") -->
+      <rect x="130" y="310" width="255" height="210" fill="url(#red-hatch)" stroke="#dc2626" stroke-width="1.8" />
+      <text x="292" y="362" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">NO-GO</text>
+      <text x="292" y="376" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b91c1c">Rear</text>
+      <text x="292" y="388" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b91c1c">Weights</text>
+      <text x="292" y="400" text-anchor="middle" font-size="9" fill="#b91c1c">(KEEP</text>
+      <text x="292" y="411" text-anchor="middle" font-size="9" fill="#b91c1c">SOLID!)</text>
+
+      <!-- Subtle faint circles representing user's already-glued rear weights -->
+      <circle cx="182.5" cy="355" r="21" fill="rgba(185,28,28,0.12)" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2" />
+      <circle cx="182.5" cy="415" r="21" fill="rgba(185,28,28,0.12)" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2" />
+      <circle cx="182.5" cy="475" r="21" fill="rgba(185,28,28,0.12)" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2" />
+      <circle cx="346" cy="415" r="21" fill="rgba(185,28,28,0.12)" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2" />
+      <text x="182.5" y="419" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">W</text>
+      <text x="346" y="419" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">W</text>
+
+      <!-- Factory Axle Slots across full width -->
+      <rect x="230" y="310" width="10" height="210" fill="#0284c7" stroke="#0369a1" stroke-width="1" />
+      <rect x="755" y="310" width="10" height="210" fill="#0284c7" stroke="#0369a1" stroke-width="1" />
+
+      <!-- Cockpit shadow outline on underside for easy spatial reference -->
+      <rect x="544" y="312" width="114" height="206" fill="rgba(14,165,233,0.06)" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="5,4" />
+      <text x="601" y="411" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">DRIVER</text>
+      <text x="601" y="425" text-anchor="middle" font-size="9.5" fill="#0369a1">(above)</text>
+
+      <!-- Front leave-alone label -->
+      <text x="845" y="411" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">FRONT NOSE</text>
+      <text x="845" y="426" text-anchor="middle" font-size="9.5" fill="#64748b">Already thin — keep solid</text>
+
+      <!-- GREEN DRILL/CARVE BOX: SPOT #1 (135px x 135px = 1-1/8" x 1-1/8") -->
+      <rect x="400" y="347.5" width="135" height="135" fill="#dcfce7" stroke="#15803d" stroke-width="2.6" rx="4" />
+
+      <!-- 3 x 3 Grid of 3/8" Drill Holes (r = 22.5px at 120px/in? 3/8"=0.375 -> d=45px, r=21.5px to show slight wall) -->
+      <!-- Centers X: 422.5, 467.5, 512.5 | Y: 370, 415, 460 -->
+      <g fill="#ffffff" stroke="#15803d" stroke-width="1.8">
+        <circle cx="422.5" cy="370" r="19" /><circle cx="467.5" cy="370" r="19" /><circle cx="512.5" cy="370" r="19" />
+        <circle cx="422.5" cy="415" r="19" /><circle cx="467.5" cy="415" r="19" /><circle cx="512.5" cy="415" r="19" />
+        <circle cx="422.5" cy="460" r="19" /><circle cx="467.5" cy="460" r="19" /><circle cx="512.5" cy="460" r="19" />
+      </g>
+      <g fill="#15803d" font-size="8.5" font-weight="700" text-anchor="middle" font-family="monospace">
+        <text x="422.5" y="373">1</text><text x="467.5" y="373">2</text><text x="512.5" y="373">3</text>
+        <text x="422.5" y="418">4</text><text x="467.5" y="418">5</text><text x="512.5" y="418">6</text>
+        <text x="422.5" y="463">7</text><text x="467.5" y="463">8</text><text x="512.5" y="463">9</text>
+      </g>
+
+      <!-- Dimension Arrows on Bottom View -->
+      <!-- Width arrow on left of box -->
+      <line x1="992" y1="310" x2="992" y2="520" stroke="#334155" stroke-width="1.4" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)" />
+      <text x="1004" y="411" font-size="10.5" font-weight="700" fill="#334155">1-3/4"</text>
+      <text x="1004" y="424" font-size="9.5" fill="#64748b">width</text>
+
+      <!-- Measurement from Rear Axle Slot (x=235) to Start of Spot #1 (x=400) -->
+      <line x1="235" y1="538" x2="400" y2="538" stroke="#15803d" stroke-width="1.6" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)" />
+      <rect x="261" y="529" width="113" height="16" fill="#ffffff" />
+      <text x="317.5" y="541" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">1-3/8" from slot</text>
+
+      <!-- Box Length (x=400 to x=535) -->
+      <line x1="400" y1="538" x2="535" y2="538" stroke="#15803d" stroke-width="1.6" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)" />
+      <rect x="436" y="529" width="63" height="16" fill="#ffffff" />
+      <text x="467.5" y="541" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">1-1/8" L</text>
+
+      <!-- End distance note from Rear Axle Slot (x=235) to End of Spot #1 (x=535) -->
+      <line x1="235" y1="557" x2="535" y2="557" stroke="#334155" stroke-width="1.2" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)" />
+      <rect x="313" y="549" width="144" height="15" fill="#ffffff" />
+      <text x="385" y="560" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">End = 2-1/2" from rear slot</text>
+
+      <!-- Axle Slot Labels -->
+      <text x="235" y="303" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">REAR AXLE (7/8")</text>
+      <text x="760" y="303" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">FRONT AXLE (5-1/4")</text>
+
+      <!-- Bottom View Left/Right Labels -->
+      <text x="116" y="411" text-anchor="end" font-size="10" font-weight="700" fill="#334155">REAR</text>
+      <text x="116" y="424" text-anchor="end" font-size="9.5" fill="#64748b">X = 0"</text>
+
+      <!-- Divider -->
+      <line x1="32" y1="576" x2="1068" y2="576" stroke="#e2e8f0" stroke-width="1.5" />
+
+      <!-- ================================================================ -->
+      <!-- VIEW 3: CROSS-SECTION SLICE AT X = 2-3/4" (Behind the Driver)    -->
+      <!-- Scale: 1" = 115px | width 1.75" = 201px (x=88..289) | yBot=710   -->
+      <!-- ================================================================ -->
+      <text x="32" y="600" font-size="13" font-weight="800" fill="#0f172a">VIEW 3 — SLICE THROUGH ARCH (X = 2-3/4")</text>
+
+      <!-- Full Solid Arch Cross-Section (bottom y=722, belt y=636 [0.75"], top y=614 [0.94"]) -->
+      <polygon points="88,722 289,722 289,636 254.5,614 122.5,614 88,636" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2" />
+
+      <!-- Optional Purple Dremel Shoulder Bevel Cuts -->
+      <polygon points="88,636 122.5,614 136,614 106,638" fill="url(#purple-hatch)" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="3,2" />
+      <polygon points="289,636 254.5,614 241,614 271,638" fill="url(#purple-hatch)" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="3,2" />
+
+      <!-- Solid 5/16" Outer Side Rails (36px each) -->
+      <rect x="88" y="664.5" width="36" height="57.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+      <rect x="253" y="664.5" width="36" height="57.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+
+      <!-- Green Carved Underside Pocket (1-1/8" wide = 129px, 1/2" max deep = 57.5px) -->
+      <rect x="124" y="664.5" width="129" height="57.5" fill="#dcfce7" stroke="#15803d" stroke-width="2.2" />
+      <line x1="124" y1="679" x2="253" y2="679" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="4,3" />
+
+      <!-- Cross-section Labels -->
+      <text x="188.5" y="642" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">&gt;3/8" SOLID ROOF</text>
+      <text x="188.5" y="696" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">SPOT #1 POCKET</text>
+      <text x="188.5" y="710" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">3/8" stop • 1/2" max</text>
+      <text x="106" y="695" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">5/16"</text>
+      <text x="271" y="695" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">5/16"</text>
+
+      <!-- Bottom width label -->
+      <line x1="88" y1="738" x2="289" y2="738" stroke="#334155" stroke-width="1.2" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)" />
+      <rect x="150" y="730" width="77" height="15" fill="#ffffff" />
+      <text x="188.5" y="741" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">1-3/4" wide</text>
+      <line x1="274" y1="624" x2="298" y2="624" stroke="#7e22ce" stroke-width="1.2" />
+      <text x="303" y="622" font-size="9" font-weight="700" fill="#6b21a8">Opt. 1/8"</text>
+      <text x="303" y="633" font-size="9" fill="#6b21a8">Dremel bevel</text>
+
+      <!-- ================================================================ -->
+      <!-- 4-STEP ACTION CHECKLIST (Bottom Right)                           -->
+      <!-- ================================================================ -->
+      <rect x="405" y="592" width="663" height="145" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+      <text x="424" y="616" font-size="13" font-weight="800" fill="#0f172a">HOW TO DO IT IN 3 MINUTES (ZERO RISK OF BREAKING)</text>
+
+      <circle cx="434" cy="640" r="10" fill="#15803d" /><text x="434" y="644" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
+      <text x="452" y="644" font-size="11.5" fill="#1e293b"><tspan font-weight="700">Draw the green box on the bottom:</tspan> 1-3/8" to 2-1/2" ahead of the rear axle slot, leaving 5/16" solid side rails.</text>
+
+      <circle cx="434" cy="667" r="10" fill="#15803d" /><text x="434" y="671" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
+      <text x="452" y="671" font-size="11.5" fill="#1e293b"><tspan font-weight="700">Tape your 3/8" drill bit at 3/8" deep:</tspan> Drill holes 1–9 inside the box (stops well before the &gt;3/8" thick roof!).</text>
+
+      <circle cx="434" cy="694" r="10" fill="#15803d" /><text x="434" y="698" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
+      <text x="452" y="698" font-size="11.5" fill="#1e293b"><tspan font-weight="700">Weigh bare body (NO wheels) every 3 holes:</tspan> Stop immediately at <tspan font-weight="800" fill="#15803d">118–120 g</tspan>! (Need more? Deepen to 1/2" max.)</text>
+
+      <circle cx="434" cy="721" r="10" fill="#7e22ce" /><text x="434" y="725" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">4</text>
+      <text x="452" y="725" font-size="11" fill="#1e293b"><tspan font-weight="700">Finish clean:</tspan> Opt. Dremel-bevel purple arch shoulders (~1/8"); tape smoothly over bottom after paint.</text>
+    </svg>
+  </div>
+</body>
+</html>
