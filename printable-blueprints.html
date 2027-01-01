@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1:1 Printable Blueprints — Stealth Rail-Wedge Pinewood Derby</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.35in;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 0 auto 16px auto;
+      padding: 12px 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .toolbar-note {
+      font-size: 0.78rem;
+      color: #fde68a;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: #06b6d4;
+      color: #090d16;
+    }
+
+    .btn-primary:hover {
+      background: #22d3ee;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    /* US Letter Sheet Preview */
+    .sheet {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      padding: 0.35in;
+      background: #ffffff;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 4px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sheet-header h1 {
+      margin: 0;
+      font-size: 12.5pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-header .meta {
+      font-family: monospace;
+      font-size: 8pt;
+      color: #334155;
+    }
+
+    .template-wrap {
+      width: 7.30in;
+      height: 5.38in;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 0 auto 6px auto;
+      page-break-inside: avoid;
+    }
+
+    .template-wrap svg {
+      flex: none;
+      display: block;
+      width: 7.625in !important;
+      height: 5.625in !important;
+      max-width: none !important;
+    }
+
+    .instructions-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 4px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      background: #f8fafc;
+      font-size: 7.5pt;
+      line-height: 1.25;
+    }
+
+    .instructions-box h2 {
+      margin: 0 0 3px 0;
+      font-size: 8.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .instructions-box ol {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.1pt;
+      line-height: 1.2;
+    }
+
+    th, td {
+      border: 1px solid #475569;
+      padding: 3px 4px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      font-size: 6.9pt;
+      text-transform: uppercase;
+    }
+
+    .table-title {
+      margin: 0 0 2px 0;
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .warn-text {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .weight-note {
+      margin-top: 4px;
+      padding: 4px 6px;
+      border-left: 3px solid #1d4ed8;
+      background: #eff6ff;
+      font-size: 7.1pt;
+      line-height: 1.2;
+    }
+
+    @media screen and (max-width: 860px) {
+      body {
+        padding: 8px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .toolbar-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      #design-select {
+        grid-column: 1 / -1;
+        min-height: 40px;
+        width: 100%;
+      }
+
+      .btn {
+        justify-content: center;
+        min-height: 38px;
+        padding: 8px 10px;
+      }
+
+      .sheet {
+        width: 100%;
+        min-height: 0;
+        padding: 12px;
+        border-radius: 8px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .sheet-header h1 {
+        font-size: 11pt;
+      }
+
+      .template-wrap {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .template-wrap svg {
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100% !important;
+      }
+
+      .instructions-box {
+        font-size: 8.5pt;
+        line-height: 1.35;
+        padding: 8px 10px;
+      }
+
+      .cheat-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      table {
+        font-size: 8.2pt;
+        line-height: 1.3;
+      }
+
+      th, td {
+        padding: 5px 6px;
+      }
+
+      .weight-note {
+        font-size: 8.2pt;
+        padding: 6px 8px;
+      }
+    }
+
+    @media print {
+      html, body {
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100% !important;
+        min-height: 0 !important;
+        max-height: 10.1in !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      .template-wrap {
+        width: 7.30in !important;
+        height: 5.38in !important;
+        overflow: hidden !important;
+      }
+
+      .template-wrap svg {
+        flex: none !important;
+        width: 7.625in !important;
+        height: 5.625in !important;
+        max-width: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .instructions-box,
+      th,
+      .weight-note {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <div>
+      <div class="toolbar-title">Stealth Rail-Wedge — 1:1 Printable Wrap-Around Blueprints</div>
+      <div class="toolbar-note">Print setting: <strong>Scale = 100% / Actual Size</strong> (turn OFF "Fit to Page" / "Shrink to Fit").</div>
+    </div>
+    <div class="toolbar-actions">
+      <select id="design-select" class="btn btn-secondary" aria-label="Blueprint Design">
+        <option value="wedge">Stealth Rail-Wedge</option>
+        <option value="coupe">Apex GT-R Coupe</option>
+        <option value="roadster">Valkyrie GP Roadster (Driver Cockpit)</option>
+      </select>
+      <button id="btn-print" class="btn btn-primary" type="button">🖨️ Print 1:1 Blueprint</button>
+      <button id="btn-download" class="btn btn-secondary" type="button">📥 Download SVG</button>
+      <a class="btn btn-secondary" href="index.html">← Back to 3D Designer</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="sheet-header">
+      <h1 id="sheet-title">Stealth Rail-Wedge — 1:1 Wrap-Around Blueprint</h1>
+      <span class="meta">BSA Block: 7.00" × 1.75" × 1.25" • Rear Axle: 7/8" • Front Axle: 5-1/4"</span>
+    </header>
+
+    <div id="blueprint-svg-host" class="template-wrap"></div>
+
+    <section class="instructions-box">
+      <h2>How to Tape &amp; Use This Wrap-Around Template</h2>
+      <ol>
+        <li><strong>Check Print Scale:</strong> Measure the black <strong>1.000" Calibration Ruler</strong> above with a physical ruler. If it is not exactly 1", reprint at <strong>100% / Actual Size</strong>.</li>
+        <li><strong>Cut &amp; Fold:</strong> Cut around the outer black border rectangle (keeping all 3 faces attached together). Crease sharply on the two dashed fold lines at 90°.</li>
+        <li><strong>Align &amp; Tape:</strong> Wrap around the uncut square BSA pine block so the blue <strong>Rear Slot (7/8")</strong> and <strong>Front Slot (5-1/4")</strong> on Face 3 sit directly over the factory axle grooves. Tape snugly with painter's tape.</li>
+        <li id="step4-text"><strong>Drill First, Saw Second:</strong> Poke a nail/awl through the blue crosshairs and drill all <strong>3/8" weight holes while the block is still square</strong>. Then make the red dashed saw cuts and sand smooth to the line.</li>
+      </ol>
+    </section>
+
+    <div class="cheat-grid">
+      <div>
+        <div class="table-title">Saw Cut &amp; Miter Angle Reference</div>
+        <table id="cuts-table">
+          <thead>
+            <tr>
+              <th>Cut</th>
+              <th>Location (from Rear X=0")</th>
+              <th>Angle &amp; Recommended Saw</th>
+            </tr>
+          </thead>
+          <tbody id="cuts-tbody">
+            <tr>
+              <td><strong>Cut #1</strong><br>Rear Deck</td>
+              <td>X = 0" to 1-3/4"<br>at 9/16" (0.5625") height</td>
+              <td><strong>0° flat rip.</strong> Use handsaw / coping saw / band saw along red line. <span class="warn-text">Do NOT rip on miter saw.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cut #2</strong><br>Main Wedge</td>
+              <td>(X = 1-3/4", Y = 9/16")<br>to (X = 7", Y = 0.20")</td>
+              <td><strong>4.0° slope.</strong> Use handsaw / coping saw / band saw along red line. <span class="warn-text">Do NOT rip on miter saw.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Cuts #3 &amp; #4</strong><br>Nose Chamfers</td>
+              <td>(X = 5-5/8", edge) to<br>(X = 7", 3/8" in from edge)</td>
+              <td><strong>15.3° from side</strong> (set miter saw to <strong>15°</strong> with front nose against fence/sled; leaves <strong>1.00" flat tip</strong>).<br><em>Alt: 45° miter cut starting 3/8" back (X=6-5/8").</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <div class="table-title">Drill First (Block Still Square!)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>Hole</th>
+              <th>Center &amp; Depth (3/8" Bit)</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody id="drill-tbody">
+            <tr>
+              <td><strong>Bay #1</strong><br>(Side Face)</td>
+              <td>X = 7/16" (0.4375"), Y = 9/32"<br>Drill <strong>1-1/2" deep</strong></td>
+              <td>3× 0.5 oz<br>(1.50 oz)</td>
+            </tr>
+            <tr>
+              <td><strong>Bay #2</strong><br>(Side Face)</td>
+              <td>X = 1-5/16" (1.3125"), Y = 9/32"<br>Drill <strong>1-1/2" deep</strong></td>
+              <td>4× 0.5 oz<br>(2.00 oz)</td>
+            </tr>
+            <tr>
+              <td><strong>Putty</strong><br>(Bottom)</td>
+              <td>X = 2.00", two holes<br>Drill <strong>3/8" deep</strong></td>
+              <td>~0.30 oz<br>putty</td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="weight-note" class="weight-note">
+          <strong>Target Balance:</strong> Body 0.65 oz + Wheels/Axles 0.55 oz + Tungsten 3.50 oz + Putty 0.30 oz = <strong>5.00 oz</strong> • CoG at <strong>X = 1.50"</strong> (+5/8" ahead of rear axle).
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/svg-templates.js?v=20270101-m2"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawDesign = params.get('design');
+      var currentDesign = (rawDesign === 'coupe' || rawDesign === 'roadster') ? rawDesign : 'wedge';
+      var host = document.getElementById('blueprint-svg-host');
+      var sel = document.getElementById('design-select');
+      var titleEl = document.getElementById('sheet-title');
+      var step4El = document.getElementById('step4-text');
+      var cutsBody = document.getElementById('cuts-tbody');
+      var drillBody = document.getElementById('drill-tbody');
+      var noteEl = document.getElementById('weight-note');
+
+      var CONTENT = {
+        wedge: {
+          title: 'Stealth Rail-Wedge — Zero-Side-Hole 1:1 Blueprint',
+          docTitle: '1:1 Printable Blueprints — Stealth Rail-Wedge Pinewood Derby',
+          step4: '<strong>Drill Bottom First (NO Side Holes!):</strong> Flip the square block upside down. Drill <strong>1/8" pilots</strong> then <strong>9 vertical 3/8" × 1/2" holes</strong> on Face 3 (tape depth stop; 1/4" solid roof!). Saw along the <strong>green +1/16" line</strong> (jigsaw / oscillating tool), sand to red, and cut <strong>15° miter nose</strong> (sled). <span class="warn-text">No circular saw.</span>',
+          cuts: '<tr><td><strong>Cut #1</strong><br>Rear Deck</td><td>X = 0" to 2-1/8"<br>at 3/4" (0.750") height</td><td><strong>0° flat cut.</strong> Saw on <strong>green +1/16" line</strong> (leaves solid <strong>1/4" roof</strong> above bottom holes). Sand to red. <span class="warn-text">No circular saw.</span></td></tr>' +
+                '<tr><td><strong>Cut #2</strong><br>Main Wedge</td><td>(X = 2-1/8", Y = 3/4")<br>to (X = 7", Y = 5/16")</td><td><strong>5.1° slope.</strong> Strong <strong>5/16" nose</strong>. Saw on green line (jigsaw / oscillating tool); smooth w/ <strong>Dremel</strong> sanding drum.</td></tr>' +
+                '<tr><td><strong>Cuts #3 &amp; #4</strong><br>Nose Chamfers</td><td>(X = 5-5/8", edge) to<br>(X = 7", 3/8" in from edge)</td><td><strong>15.3°:</strong> <strong>Power miter saw</strong> at <strong>15°</strong> (clamped to sacrificial fence/sled; leaves <strong>1.00" tip</strong>). <em>Alt: 45° at X=6-5/8".</em></td></tr>',
+          drill: '<tr><td><strong>Row 1 (R1)</strong><br>(Bottom Face)</td><td>X = 7/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 2 (R2)</strong><br>(Bottom Face)</td><td>X = 1-5/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 3 (R3)</strong><br>(Bottom Face)</td><td>X = 1-7/8", 3 holes<br>Ctr cyl + 2 putty (tape!)</td><td>0.50 cyl +<br>0.15 putty</td></tr>',
+          note: '<strong>Target Balance:</strong> Body 0.80 + Wheels 0.55 + Tungsten 3.50 + Putty 0.15 = <strong>5.00 oz</strong> • CoG <strong>1.570"</strong> (+0.695"). <em>3 oz pack: putty in all 3 R3 holes!</em>'
+        },
+        coupe: {
+          title: 'Apex GT-R Coupe — Zero-Side-Hole 1:1 Blueprint',
+          docTitle: '1:1 Printable Blueprints — Apex GT-R Coupe Pinewood Derby',
+          step4: '<strong>Drill Bottom First (NO Side Holes!):</strong> Flip square block upside down; drill <strong>1/8" pilots</strong> then <strong>9 vertical 3/8" × 1/2" holes</strong> on Face 3 (tape stop; 1/4" solid roof!). Saw on <strong>green +1/16" line</strong> (jigsaw / oscillating tool), shape <strong>1.20"</strong> cabin bevels w/ <strong>Dremel</strong>, and cut <strong>15° miter nose</strong> (sled). <span class="warn-text">No circular saw.</span>',
+          cuts: '<tr><td><strong>Cuts #1–2</strong><br>Fastback &amp; Roof</td><td>(0", 3/4")→(1.60", 0.90")<br>→(2.80", 0.90") flat roof</td><td><strong>+5.4° &amp; 0°:</strong> Saw on <strong>green +1/16" line</strong>, sand to red; bevel <strong>1.20"</strong> cabin sides w/ <strong>Dremel</strong> sanding drum.</td></tr>' +
+                '<tr><td><strong>Cuts #3–4</strong><br>Glass &amp; Hood</td><td>(2.80", 0.90")→(4.40", 0.48")<br>→(7.00", 5/16") strong nose</td><td><strong>14.7° &amp; 3.7°:</strong> Saw on green line (relief cut at X=4.40"); sand to red &amp; soften crowns w/ <strong>Dremel</strong>. <span class="warn-text">No circular saw.</span></td></tr>' +
+                '<tr><td><strong>Cuts #5–6</strong><br>Nose Chamfers</td><td>(X = 5-5/8", edge) to<br>(X = 7", 3/8" in from edge)</td><td><strong>15.3°:</strong> <strong>Power miter saw</strong> at <strong>15°</strong> (clamped to sacrificial fence/sled; <strong>1.00" tip</strong>; <em>alt 45°</em>).</td></tr>',
+          drill: '<tr><td><strong>Row 1 (R1)</strong><br>(Bottom Face)</td><td>X = 7/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 2 (R2)</strong><br>(Bottom Face)</td><td>X = 1-5/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 3 (R3)</strong><br>(Bottom Face)</td><td>X = 1-7/8", 3 holes<br>Ctr cyl + 2 putty (tape!)</td><td>0.50 cyl +<br>0.05 putty</td></tr>',
+          note: '<strong>Target Balance:</strong> Body 0.90 + Wheels 0.55 + Tungsten 3.50 + Putty 0.05 = <strong>5.00 oz</strong> • CoG <strong>1.583"</strong> (+0.708"). <em>3 oz pack: putty in all 3 R3 holes!</em>'
+        },
+        roadster: {
+          title: 'Valkyrie GP Roadster — Zero-Side-Hole 1:1 Blueprint',
+          docTitle: '1:1 Printable Blueprints — Valkyrie GP Roadster Pinewood Derby',
+          step4: '<strong>Drill Bottom First (NO Side Holes!):</strong> Flip square block upside down; drill <strong>1/8" pilots</strong> then <strong>9 vertical 3/8" × 1/2" holes</strong> on Face 3 (tape stop; 1/4" solid roof!). Saw on <strong>green +1/16" line</strong> (jigsaw / oscillating tool), taper wing→<strong>1.30"</strong> &amp; arch→<strong>1.15"</strong> w/ <strong>Dremel</strong>, and cut <strong>15° miter nose</strong> (sled). <span class="warn-text">No circular saw.</span>',
+          cuts: '<tr><td><strong>Wing &amp; Arch</strong><br>Rear Profile</td><td>Wing (0", 0.92")→1-cut (0.75", 3/4")<br>Arch peak (2.45", 0.94")→(3.45", 0.78")</td><td>Saw on <strong>green +1/16" line</strong>: beefy 1-cut wing + arch facets; <strong>Dremel</strong> bevel wing→<strong>1.30"</strong> &amp; arch→<strong>1.15"</strong>.</td></tr>' +
+                '<tr><td><strong>Cockpit &amp; Nose</strong><br>1/2" Thick Floor</td><td>Floor X=3.45"–4.40" (<strong>1/2" thick!</strong>)<br>23° cowl→(4.70", 5/8")→(7", 5/16")</td><td>Relief cuts + flat floor (<strong>solid 1/2" spine</strong>, no hollowing!), then strong <strong>5/16" F1 nose</strong>. <span class="warn-text">No circular saw.</span></td></tr>' +
+                '<tr><td><strong>Nose Chamfers</strong><br>Cuts #5–6</td><td>(X = 5-5/8", edge) to<br>(X = 7", 3/8" in from edge)</td><td><strong>15.3°:</strong> <strong>Power miter saw</strong> at <strong>15°</strong> (clamped to sacrificial fence/sled; leaves <strong>1.00" tip</strong>; <em>alt 45°</em>). Smooth w/ <strong>Dremel</strong>.</td></tr>',
+          drill: '<tr><td><strong>Row 1 (R1)</strong><br>(Bottom Face)</td><td>X = 7/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 2 (R2)</strong><br>(Bottom Face)</td><td>X = 1-5/16", 3 holes<br>1/8" pilot → <strong>3/8" × 1/2"</strong></td><td>3× 0.5 oz<br>(1.50 oz)</td></tr>' +
+                 '<tr><td><strong>Row 3 (R3)</strong><br>(Bottom Face)</td><td>X = 1-7/8", 3 holes<br>Ctr cyl + 2 putty (tape!)</td><td>0.50 cyl +<br>0.10 putty</td></tr>',
+          note: '<strong>Target Balance:</strong> Body 0.85 + Wheels 0.55 + Tungsten 3.50 + Putty 0.10 = <strong>5.00 oz</strong> • CoG <strong>1.553"</strong> (+0.678"). <em>3 oz pack: putty in all 3 R3 holes!</em>'
+        }
+      };
+
+      function applyDesign(d) {
+        currentDesign = (d === 'coupe' || d === 'roadster') ? d : 'wedge';
+        var c = CONTENT[currentDesign];
+        document.title = c.docTitle;
+        if (titleEl) titleEl.textContent = c.title;
+        if (step4El) step4El.innerHTML = c.step4;
+        if (cutsBody) cutsBody.innerHTML = c.cuts;
+        if (drillBody) drillBody.innerHTML = c.drill;
+        if (noteEl) noteEl.innerHTML = c.note;
+        if (sel && sel.value !== currentDesign) sel.value = currentDesign;
+        if (window.Derby && Derby.SvgTemplates && host) {
+          Derby.SvgTemplates.renderPreview(host, 'sheet', currentDesign);
+        }
+      }
+
+      if (sel) {
+        sel.addEventListener('change', function (e) { applyDesign(e.target.value); });
+      }
+      applyDesign(currentDesign);
+
+      var btnPrint = document.getElementById('btn-print');
+      if (btnPrint) {
+        btnPrint.addEventListener('click', function () { window.print(); });
+      }
+      var btnDownload = document.getElementById('btn-download');
+      if (btnDownload) {
+        btnDownload.addEventListener('click', function () {
+          if (window.Derby && Derby.SvgTemplates) {
+            var name = currentDesign === 'coupe'
+              ? 'apex_gtr_coupe_1to1_blueprint.svg'
+              : currentDesign === 'roadster'
+                ? 'valkyrie_gp_roadster_1to1_blueprint.svg'
+                : 'stealth_rail_wedge_1to1_blueprint.svg';
+            Derby.SvgTemplates.downloadSvgFile(name, currentDesign);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
