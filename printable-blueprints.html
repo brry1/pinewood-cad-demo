@@ -443,12 +443,12 @@
     </div>
   </main>
 
-  <script src="js/svg-templates.js?v=20270101-m2"></script>
+  <script src="js/svg-templates.js?v=20270101-m3"></script>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var rawDesign = params.get('design');
-      var currentDesign = (rawDesign === 'coupe' || rawDesign === 'roadster') ? rawDesign : 'wedge';
+      var currentDesign = (rawDesign === 'wedge' || rawDesign === 'coupe') ? rawDesign : 'roadster';
       var host = document.getElementById('blueprint-svg-host');
       var sel = document.getElementById('design-select');
       var titleEl = document.getElementById('sheet-title');
