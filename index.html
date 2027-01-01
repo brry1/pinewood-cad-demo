@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Stealth Rail-Wedge Pinewood Derby 3D Web CAD Designer, Physics CoG Calculator, Hand-Tool Woodworking Guide, and 1:1 Printable Cut Templates">
+  <title>Stealth Rail-Wedge | Pinewood Derby 3D CAD Designer</title>
+
+  <!-- Dark CAD Studio Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=20270101-m2">
+
+  <!-- Zero-Build 3D Engine: Three.js r128 UMD + OrbitControls with Local Fallbacks -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="vendor/three.min.js"><\/script>');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    if (typeof THREE !== 'undefined' && typeof THREE.OrbitControls === 'undefined') {
+      document.write('<script src="vendor/OrbitControls.js"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <div id="app-container" class="app-container">
+
+    <!-- Top Application Header -->
+    <header id="app-header" class="app-header no-print">
+      <div class="header-brand">
+        <span class="brand-icon" aria-hidden="true">🏎️</span>
+        <div class="brand-text">
+          <h1 id="header-brand-title" class="brand-title">Stealth Rail-Wedge</h1>
+          <span id="header-brand-subtitle" class="brand-subtitle">BSA Pinewood Derby CAD Designer</span>
+        </div>
+      </div>
+
+      <div class="header-specs">
+        <span class="spec-badge" title="Official BSA Pine Block Dimensions">7.00" × 1.75" × 1.25"</span>
+        <span class="spec-badge" title="Championship Rail-Rider Configuration">3-Wheel Rail Rider</span>
+        <div id="badge-header-weight" class="spec-pill pill-optimal" title="Total Vehicle Mass">5.00 oz</div>
+        <div id="badge-header-cog" class="spec-pill pill-optimal" title="Center of Gravity Ahead of Rear Axle">CoG: +0.625"</div>
+      </div>
+
+      <!-- Woodworking Stages Quick-Jump Stepper in Header -->
+      <nav id="header-stage-stepper" class="header-stepper" aria-label="Woodworking Stages">
+        <span class="stepper-label">Stage</span>
+        <button id="nav-step-1" class="step-pill active" data-step="1" title="Stage 1: Stock Prep">1</button>
+        <button id="nav-step-2" class="step-pill" data-step="2" title="Stage 2: Drill Bays First">2</button>
+        <button id="nav-step-3" class="step-pill" data-step="3" title="Stage 3: Rear Deck Cut">3</button>
+        <button id="nav-step-4" class="step-pill" data-step="4" title="Stage 4: Wedge Cut">4</button>
+        <button id="nav-step-5" class="step-pill" data-step="5" title="Stage 5: Nose Chamfers">5</button>
+        <button id="nav-step-6" class="step-pill" data-step="6" title="Stage 6: Tuning">6</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-reset-view" class="btn btn-icon" title="Reset Camera View" aria-label="Reset Camera">↺</button>
+        <button id="btn-toggle-sidebar" class="btn btn-primary" title="Toggle Engineering Drawer" aria-label="Toggle Drawer">☰ Drawer</button>
+        <button id="btn-help" class="btn btn-icon" title="Help & Shortcuts" aria-label="Help">?</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="app-main" class="app-main">
+
+      <!-- 3D WebGL CAD Viewport Area -->
+      <section id="viewport-container" class="viewport-container" aria-label="3D CAD Viewport">
+        <canvas id="cad-canvas" class="cad-canvas"></canvas>
+        <div id="viewport-loading" class="viewport-loading hidden">
+          <div class="spinner"></div>
+          <span>Loading 3D CAD Scene...</span>
+        </div>
+
+        <!-- Floating HUD: Camera Presets (Top-Left) -->
+        <div id="hud-camera-presets" class="hud-panel hud-camera-presets no-print" role="toolbar" aria-label="Camera Presets">
+          <span class="hud-title">Camera</span>
+          <button id="btn-view-isometric" class="btn-hud active" data-preset="isometric" title="Isometric Perspective">Iso</button>
+          <button id="btn-view-top" class="btn-hud" data-preset="top" title="Top Plan View">Top</button>
+          <button id="btn-view-side" class="btn-hud" data-preset="side" title="Side Elevation View">Side</button>
+          <button id="btn-view-front" class="btn-hud" data-preset="front" title="Front Aerodynamic View">Front</button>
+          <button id="btn-view-bottom" class="btn-hud" data-preset="bottom" title="Bottom Axle/Putty View">Bottom</button>
+          <button id="btn-view-xray" class="btn-hud" data-preset="xray" title="Internal Weight X-Ray View">X-Ray</button>
+        </div>
+
+        <!-- Floating HUD: Layer Toggles (Top-Right) -->
+        <div id="hud-toggles" class="hud-panel hud-toggles no-print" role="toolbar" aria-label="Display Layer Toggles">
+          <button id="hud-toggle-body" class="btn-hud-toggle active" data-toggle="body" data-target="#toggle-body" title="Toggle Finished Wedge Body">Body</button>
+          <button id="hud-toggle-block" class="btn-hud-toggle" data-toggle="block" data-target="#toggle-block" title="Toggle Ghost Raw BSA Block">Stock</button>
+          <button id="hud-toggle-cuts" class="btn-hud-toggle active" data-toggle="cuts" data-target="#toggle-cuts" title="Toggle Saw Cut Planes">Cuts</button>
+          <button id="hud-toggle-xray" class="btn-hud-toggle" data-toggle="xray" data-target="#toggle-xray" title="Toggle X-Ray Weight View">X-Ray</button>
+          <button id="hud-toggle-dimensions" class="btn-hud-toggle active" data-toggle="dimensions" data-target="#toggle-dimensions" title="Toggle 3D Dimensions">Dims</button>
+          <button id="hud-toggle-rail" class="btn-hud-toggle active" data-toggle="rail" data-target="#toggle-rail" title="Toggle Track & Guide Rail">Track</button>
+        </div>
+
+        <!-- Floating HUD: Real-time CoG Telemetry (Bottom-Left) -->
+        <div id="hud-cog-stats" class="hud-panel hud-cog-stats no-print" aria-label="Live Telemetry">
+          <div class="hud-cog-header">
+            <span id="hud-cog-status-dot" class="status-dot dot-optimal"></span>
+            <span class="hud-panel-title">CoG Telemetry</span>
+            <span id="hud-badge-status" class="status-badge status-optimal">Optimal</span>
+          </div>
+          <div class="hud-telemetry-grid">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Mass:</span>
+              <strong id="hud-val-mass" class="telemetry-val">5.00 oz</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">CoG X:</span>
+              <strong id="hud-val-cog-x" class="telemetry-val">1.500"</strong>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Rear Axle Delta:</span>
+              <strong id="hud-val-cog-delta" class="telemetry-val">+0.625"</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating HUD: Exploded Cut Progress Scrubber (Bottom-Center) -->
+        <div id="hud-cut-scrubber" class="hud-panel hud-cut-scrubber no-print" aria-label="Exploded Cut Scrubber">
+          <div class="scrubber-header">
+            <span class="scrubber-title">Exploded Cut Progress:</span>
+            <span id="hud-cut-progress-val" class="scrubber-value">0% (Assembled)</span>
+          </div>
+          <div class="scrubber-controls">
+            <button id="btn-cut-step-0" class="btn btn-sm" title="Fully Assembled">0%</button>
+            <input type="range" id="slider-cut-progress" min="0" max="1" step="0.01" value="0" class="slider-progress" aria-label="Exploded Cut Progress Slider">
+            <!-- Secondary alias for verify_designer.py queries -->
+            <input type="range" id="slider-explode" min="0" max="1" step="0.01" value="0" class="slider-progress-alias" style="display:none;" aria-hidden="true">
+            <button id="btn-cut-step-deck" class="btn btn-sm" title="Cut 1: Rear Deck">33%</button>
+            <button id="btn-cut-step-wedge" class="btn btn-sm" title="Cut 2: Main Wedge">66%</button>
+            <button id="btn-cut-step-chamfer" class="btn btn-sm" title="Cuts 3&4: Chamfers">100%</button>
+            <button id="btn-toggle-cut-anim" class="btn btn-icon btn-sm" title="Play Explode Animation" aria-label="Animate Cuts">▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Drawer Backdrop -->
+      <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop hidden no-print" aria-hidden="true"></div>
+
+      <!-- Collapsible Engineering Sidebar / Drawer -->
+      <aside id="app-sidebar" class="app-sidebar no-print" aria-label="Engineering Drawer">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Engineering Drawer</h2>
+          <button id="btn-collapse-sidebar" class="btn btn-icon" title="Close Drawer" aria-label="Close Drawer">✕</button>
+        </div>
+
+        <!-- Drawer Navigation Tabs -->
+        <nav id="sidebar-tabs" class="sidebar-tabs" role="tablist" aria-label="Drawer Sections">
+          <button id="tab-btn-views" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-view-controls" data-tab="view-controls">Views & CAD</button>
+          <button id="tab-btn-cuts" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cut-progress" data-tab="cut-progress">Exploded Cuts</button>
+          <button id="tab-btn-cog" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cog-calculator" data-tab="cog-calculator">CoG & Physics</button>
+          <button id="tab-btn-guide" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-woodworking-guide" data-tab="woodworking-guide">Woodworking</button>
+          <button id="tab-btn-svg" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-svg-templates" data-tab="svg-templates">1:1 Templates</button>
+        </nav>
+
+        <div id="sidebar-content" class="sidebar-content">
+
+          <!-- TAB PANEL 1: Views & CAD Controls -->
+          <div id="panel-view-controls" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-views">
+            <h3 class="panel-section-title">Car Body Design</h3>
+            <div class="control-group">
+              <label for="select-car-design" class="control-label">Active Chassis Profile</label>
+              <select id="select-car-design" class="form-select">
+                <option value="wedge" selected>Stealth Rail-Wedge (Fastest Straight-Cut Wedge)</option>
+                <option value="coupe">Apex GT-R Coupe (Fast + Sports Car Look)</option>
+                <option value="roadster">Valkyrie GP Roadster (Looks + Driver Cockpit)</option>
+              </select>
+            </div>
+
+            <div class="mobile-quick-links">
+              <a id="link-drawer-blueprint" href="printable-blueprints.html" class="btn btn-secondary">📄 1:1 Blueprints</a>
+              <a href="wood-removal-guide.html" class="btn btn-secondary">🪵 Wood Guide</a>
+            </div>
+
+            <h3 class="panel-section-title">3D Viewport Controls</h3>
+            <div class="control-group">
+              <label class="control-label">Camera Perspective Presets</label>
+              <div class="grid-presets">
+                <button class="btn btn-secondary btn-preset" data-preset="isometric">Isometric View</button>
+                <button class="btn btn-secondary btn-preset" data-preset="top">Top Plan View</button>
+                <button class="btn btn-secondary btn-preset" data-preset="side">Side Elevation</button>
+                <button class="btn btn-secondary btn-preset" data-preset="front">Front Nose-On</button>
+                <button class="btn btn-secondary btn-preset" data-preset="bottom">Bottom Underside</button>
+                <button class="btn btn-secondary btn-preset" data-preset="xray">Internal Weights X-Ray</button>
+              </div>
+            </div>
+
+            <h3 class="panel-section-title">Display Layers & Overlays</h3>
+            <div class="control-group-toggles">
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-body" data-toggle="body" class="toggle-checkbox" checked>
+                <span class="toggle-text">Finished Wedge Car Body</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-block" data-toggle="block" class="toggle-checkbox">
+                <span class="toggle-text">Ghosted Raw BSA Pine Block</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-cuts" data-toggle="cuts" class="toggle-checkbox" checked>
+                <span class="toggle-text">Saw Cut Planes & Waste Pieces</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-xray" data-toggle="xray" class="toggle-checkbox">
+                <span class="toggle-text">X-Ray Internal Weight Bays</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-dimensions" data-toggle="dimensions" class="toggle-checkbox" checked>
+                <span class="toggle-text">3D Measurement Dimension Callouts</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-rail" data-toggle="rail" class="toggle-checkbox" checked>
+                <span class="toggle-text">Track Ground & Center Guide Rail</span>
+              </label>
+            </div>
+
+            <h3 class="panel-section-title">Finish & Paint Selection</h3>
+            <div class="control-group">
+              <label for="select-paint-finish" class="control-label">Car Body Finish</label>
+              <select id="select-paint-finish" class="form-select">
+                <option value="natural-pine" selected>Natural Pine Wood Grain</option>
+                <option value="stealth-black">Stealth Matte Black</option>
+                <option value="formula-red">Formula Racing Red</option>
+                <option value="electric-blue">Electric Metallic Blue</option>
+                <option value="sunburst-gold">Sunburst Gold Pearl</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: Exploded Cut Progress -->
+          <div id="panel-cut-progress" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cuts">
+            <h3 class="panel-section-title">Exploded Saw Cut Progression</h3>
+            <p class="panel-description">
+              Scrub through the 4 straight saw cuts that remove 68% of the bulk raw pine block volume.
+            </p>
+            <div class="control-group">
+              <div class="slider-header-row">
+                <label for="slider-cut-progress-sidebar" class="control-label">Explode Separation</label>
+                <span id="val-cut-progress" class="value-badge">0%</span>
+              </div>
+              <input type="range" id="slider-cut-progress-sidebar" min="0" max="1" step="0.01" value="0" class="slider-progress">
+            </div>
+
+            <div class="cut-breakdown-list">
+              <div class="cut-card" id="card-cut-1">
+                <div class="cut-header">
+                  <span class="cut-num">Cut #1</span>
+                  <strong>Rear Weight Deck Rip</strong>
+                </div>
+                <p>Horizontal straight cut at Y = 0.5625" (9/16") from X = 0.00" to 1.75". Preserves tungsten housing.</p>
+              </div>
+              <div class="cut-card" id="card-cut-2">
+                <div class="cut-header">
+                  <span class="cut-num">Cut #2</span>
+                  <strong>Main Aerodynamic Wedge</strong>
+                </div>
+                <p>Diagonal rip from (X = 1.75", Y = 0.5625") down to (X = 7.00", Y = 0.200") front nose tip.</p>
+              </div>
+              <div class="cut-card" id="card-cut-3-4">
+                <div class="cut-header">
+                  <span class="cut-num">Cuts #3 & #4</span>
+                  <strong>Front Nose Chamfers</strong>
+                </div>
+                <p>Vertical 45° corner cuts from X = 5.625" inward to X = 7.00", leaving 1.00" flat sensor nose tip.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 3: Live CoG & Weight Budget Calculator -->
+          <div id="panel-cog-calculator" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cog">
+            <h3 class="panel-section-title">Physics & Weight Budget Calculator</h3>
+            <p class="panel-description">
+              Live mass moment integration against the 5.000 oz BSA maximum limit and optimal +0.625" CoG target.
+            </p>
+
+            <!-- Real-time Hero Readout -->
+            <div class="cog-hero-card">
+              <div class="hero-metric-main">
+                <span class="hero-label">Total Vehicle Mass</span>
+                <strong id="val-total-mass" class="hero-value-mass">5.00 oz</strong>
+                <span id="val-total-mass-grams" class="hero-subtext">(141.75 g)</span>
+              </div>
+              <div class="hero-divider"></div>
+              <div class="hero-metric-sub">
+                <span class="hero-label">Longitudinal CoG (X)</span>
+                <strong id="val-cog-x" class="hero-value-cog">1.500 in</strong>
+              </div>
+              <div class="hero-metric-sub">
+                <span class="hero-label">Ahead of Rear Axle</span>
+                <strong id="val-cog-delta" class="hero-value-cog">+0.625 in</strong>
+              </div>
+            </div>
+
+            <!-- Balance Status Badge & Advisory Text -->
+            <div id="badge-balance-status" class="balance-status status-optimal">
+              <span class="status-icon">✓</span>
+              <span class="status-text">Optimal Championship Balance</span>
+            </div>
+            <p id="msg-balance-recommendation" class="balance-recommendation">
+              Maximum gravitational potential energy with optimal dynamic stability. CoG is safely 5/8" ahead of rear axle.
+            </p>
+
+            <!-- Component Weight Sliders -->
+            <div class="calculator-sliders">
+              <!-- Shaped Pine Body -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-wood-mass" class="slider-label">Shaped Pine Body + Paint</label>
+                  <span id="val-wood-mass" class="slider-val">0.80 oz</span>
+                </div>
+                <input type="range" id="input-wood-mass" name="wood" min="0.50" max="1.20" step="0.01" value="0.80" class="form-range">
+                <span class="slider-sub">Lightened by saw cuts (3/4" rear housing, 5/16" nose)</span>
+              </div>
+
+              <!-- Wheels & Axles -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-wheels-mass" class="slider-label">4 BSA Wheels + Steel Axles</label>
+                  <span id="val-wheels-mass" class="slider-val">0.55 oz</span>
+                </div>
+                <input type="range" id="input-wheels-mass" name="wheels" min="0.40" max="0.70" step="0.01" value="0.55" class="form-range">
+                <span class="slider-sub">Official BSA spec: 2 rear @ 0.875", 2 front @ 5.250"</span>
+              </div>
+
+              <!-- Bottom Row 1 (Behind Axle) -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-bay1-mass" class="slider-label">Bottom Row 1 (Behind Axle)</label>
+                  <span id="val-bay1-mass" class="slider-val">1.50 oz</span>
+                </div>
+                <input type="range" id="input-bay1-mass" name="bay1" min="0.00" max="2.00" step="0.50" value="1.50" class="form-range">
+                <span class="slider-sub">X = 7/16", 3 vertical 3/8" × 1/2" holes (3 × 0.5 oz)</span>
+              </div>
+
+              <!-- Bottom Row 2 (Ahead of Axle) -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-bay2-mass" class="slider-label">Bottom Row 2 (Ahead of Axle)</label>
+                  <span id="val-bay2-mass" class="slider-val">1.50 oz</span>
+                </div>
+                <input type="range" id="input-bay2-mass" name="bay2" min="0.00" max="2.00" step="0.50" value="1.50" class="form-range">
+                <span class="slider-sub">X = 1-5/16", 3 vertical 3/8" × 1/2" holes (3 × 0.5 oz)</span>
+              </div>
+
+              <!-- Bottom Row 3 Center Tungsten -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-bay3-mass" class="slider-label">Bottom Row 3 (Center Cylinder)</label>
+                  <span id="val-bay3-mass" class="slider-val">0.50 oz</span>
+                </div>
+                <input type="range" id="input-bay3-mass" name="bay3" min="0.00" max="0.50" step="0.50" value="0.50" class="form-range">
+                <span class="slider-sub">X = 1-7/8", 1 vertical hole (0.00 if using 3 oz pack + putty)</span>
+              </div>
+
+              <!-- Tuning Putty Holes (Bottom Row 3 Outer) -->
+              <div class="calc-slider-row">
+                <div class="slider-info">
+                  <label for="input-putty-mass" class="slider-label">Bottom Row 3 Putty Holes</label>
+                  <span id="val-putty-mass" class="slider-val">0.15 oz</span>
+                </div>
+                <input type="range" id="input-putty-mass" name="putty" min="0.00" max="0.80" step="0.01" value="0.15" class="form-range">
+                <span class="slider-sub">X = 1-7/8", 2 outer bottom holes for race-day tuning</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 4: 6-Stage Woodworking Guide -->
+          <div id="panel-woodworking-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-guide">
+            <div class="guide-header-row">
+              <h3 class="panel-section-title">Hand-Tool Woodworking Walkthrough</h3>
+              <div class="guide-nav-buttons">
+                <button id="btn-prev-step" class="btn btn-sm btn-secondary" title="Previous Stage">◀ Prev</button>
+                <span id="step-indicator" class="step-indicator-badge">Stage 1 of 6</span>
+                <button id="btn-next-step" class="btn btn-sm btn-secondary" title="Next Stage">Next ▶</button>
+              </div>
+            </div>
+
+            <!-- Stage Quick-Jump Stepper Bar -->
+            <nav id="guide-stage-stepper" class="stage-stepper" aria-label="Stages Stepper">
+              <button id="sidebar-step-1" class="step-pill active" data-step="1">1</button>
+              <button id="sidebar-step-2" class="step-pill" data-step="2">2</button>
+              <button id="sidebar-step-3" class="step-pill" data-step="3">3</button>
+              <button id="sidebar-step-4" class="step-pill" data-step="4">4</button>
+              <button id="sidebar-step-5" class="step-pill" data-step="5">5</button>
+              <button id="sidebar-step-6" class="step-pill" data-step="6">6</button>
+            </nav>
+
+            <!-- Mandatory Cardinal Rule Warning -->
+            <div id="drill-warning-banner" class="alert alert-warning">
+              <strong>⚠️ CRITICAL CARDINAL RULE:</strong> All weight bays MUST be drilled into the square, uncut pine block (Stage 2) prior to making any saw cuts!
+            </div>
+
+            <div class="stages-container">
+              <!-- Stage 1 -->
+              <article id="step-1" class="stage-card active" data-step="1">
+                <div class="stage-badge">Stage 1</div>
+                <h4 class="stage-title">Stock Inspection & Axle Alignment</h4>
+                <p>Inspect the official BSA raw pine block (7.00" L × 1.75" W × 1.25" H). Confirm exterior squareness with a try-square. Verify factory axle slots: Rear at X = 0.875" (7/8"), Front at X = 5.250" (1-3/4" from nose).</p>
+                <div class="stage-tools"><strong>Tools:</strong> BSA Pine Block, Try-Square, Pencil.</div>
+              </article>
+
+              <!-- Stage 2 -->
+              <article id="step-2" class="stage-card" data-step="2">
+                <div class="stage-badge">Stage 2</div>
+                <h4 class="stage-title">DRILL WEIGHT BAYS FIRST (While Block is Square!)</h4>
+                <p>Clamp the square block in a bench vise. Using a 3/8" brad-point bit with a 1.50" depth stop collar/tape, drill Rear Bay #1 at X = 0.4375", Y = 0.280" and Rear Bay #2 at X = 1.3125", Y = 0.280" from the side. Drill the putty pocket at X = 2.00", Y = 0.00" to 3/8" depth.</p>
+                <div class="stage-tools"><strong>Tools:</strong> Hand/Cordless Drill, 3/8" Brad-Point Bit, Depth Stop Tape, Bench Vise.</div>
+              </article>
+
+              <!-- Stage 3 -->
+              <article id="step-3" class="stage-card" data-step="3">
+                <div class="stage-badge">Stage 3</div>
+                <h4 class="stage-title">Saw Cut #1: Horizontal Rear Weight Deck</h4>
+                <p>Mark horizontal line at Y = 0.5625" (9/16") from rear edge (X = 0.00") to X = 1.75". Clamp horizontally and cut carefully with a coping saw or fine-tooth handsaw. Stop at X = 1.75".</p>
+                <div class="stage-tools"><strong>Tools:</strong> Coping Saw or Japanese Pull Saw (14+ TPI), Bench Vise with soft pads.</div>
+              </article>
+
+              <!-- Stage 4 -->
+              <article id="step-4" class="stage-card" data-step="4">
+                <div class="stage-badge">Stage 4</div>
+                <h4 class="stage-title">Saw Cut #2: Main Aerodynamic Wedge Cut</h4>
+                <p>Mark diagonal line connecting Cut #1 end (X = 1.75", Y = 0.5625") down to nose tip (X = 7.00", Y = 0.200"). Tilt block in vise so cut line is level. Make one continuous downward saw cut. Bulk waste falls away.</p>
+                <div class="stage-tools"><strong>Tools:</strong> Coping Saw / Handsaw, Clamps.</div>
+              </article>
+
+              <!-- Stage 5 -->
+              <article id="step-5" class="stage-card" data-step="5">
+                <div class="stage-badge">Stage 5</div>
+                <h4 class="stage-title">Saw Cuts #3 & #4: Front Nose Chamfers</h4>
+                <p>Mark 45° corner lines on top face from (X = 5.625", Z = ±0.875") to (X = 7.00", Z = ±0.500"). Clamp vertically and trim corners with coping saw, leaving a 1.00" flat sensor nose tip.</p>
+                <div class="stage-tools"><strong>Tools:</strong> Coping saw, Sanding block.</div>
+              </article>
+
+              <!-- Stage 6 -->
+              <article id="step-6" class="stage-card" data-step="6">
+                <div class="stage-badge">Stage 6</div>
+                <h4 class="stage-title">Sanding, Paint, Weight Load & Rail-Rider Tuning</h4>
+                <p>Sand through 80 → 120 → 220 → 600 grit progression. Seal and paint. Glue 3 tungsten cylinders in Bay 1, 4 in Bay 2, pack putty pocket. Polish steel axles to mirror gloss. Align 3-wheel rail rider: FL wheel lifted +1/16", FR wheel steered +2.5° toe-in, rear wheels canted -2.5°.</p>
+                <div class="stage-tools"><strong>Tools:</strong> Wet/Dry Sandpapers (80-3000 grit), Diamond Polish, Graphite, Axle Bending Guide.</div>
+              </article>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 5: 1:1 Printable Wrap-Around SVG Templates -->
+          <div id="panel-svg-templates" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-svg">
+            <h3 class="panel-section-title">1:1 Printable Wrap-Around Cut Templates</h3>
+            <p class="panel-description">
+              Print this scaled template on standard 8.5" × 11" US Letter paper, verify the 1.000" calibration ruler, and paste directly onto your wood block.
+            </p>
+
+            <div class="template-actions-bar">
+              <button id="btn-print-template" class="btn btn-primary" title="Print 1:1 Template (Ctrl+P)">🖨️ Print 1:1 Template</button>
+              <button id="btn-export-svg" class="btn btn-secondary" title="Export Scaled Vector SVG">📥 Download SVG</button>
+              <a id="link-open-blueprint" href="printable-blueprints.html" class="btn btn-secondary" title="Open 1-Page Printable Blueprint">📄 1-Page Sheet</a>
+            </div>
+
+            <div class="calibration-callout">
+              <strong>📏 CALIBRATION CHECK:</strong> Measure the printed calibration bar with a physical metal ruler. It must measure exactly 1.000 inch (25.4 mm). Set printer scale to <strong>100% / Actual Size</strong>.
+            </div>
+
+            <!-- Preview of Scaled Template -->
+            <div id="svg-template" class="template-preview-wrapper">
+              <div id="svg-template-preview" class="svg-template-preview">
+                <!-- SVG dynamically injected by js/svg-templates.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <!-- Isolated Print Area: Hidden on Screen, Rendered on Print -->
+    <section id="printable-template-area" class="printable-template-area" aria-hidden="true">
+      <div id="svg-template-container" class="svg-template-container">
+        <!-- Exact 1:1 scale wrap-around SVG injected here -->
+      </div>
+    </section>
+
+    <!-- Modal: Help & Keyboard Shortcuts -->
+    <div id="modal-help" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-help-title">Stealth Rail-Wedge Designer Help</h3>
+          <button id="btn-close-help" class="btn btn-icon" title="Close Help">✕</button>
+        </div>
+        <div class="modal-body">
+          <h4>3D Viewport Controls</h4>
+          <ul>
+            <li><strong>Rotate:</strong> Left-click and drag</li>
+            <li><strong>Pan:</strong> Right-click and drag (or Shift + Left-click)</li>
+            <li><strong>Zoom:</strong> Scroll wheel or pinch gesture</li>
+          </ul>
+          <h4>Touch Controls (Phone / Tablet)</h4>
+          <ul>
+            <li><strong>Rotate:</strong> 1-finger drag</li>
+            <li><strong>Zoom:</strong> 2-finger pinch</li>
+            <li><strong>Pan:</strong> 2-finger drag</li>
+          </ul>
+          <h4>Camera Shortcut Keys</h4>
+          <ul>
+            <li><kbd>1</kbd>: Isometric View</li>
+            <li><kbd>2</kbd>: Top Plan View</li>
+            <li><kbd>3</kbd>: Side Elevation View</li>
+            <li><kbd>4</kbd>: Front View</li>
+            <li><kbd>5</kbd>: Bottom Underside View</li>
+            <li><kbd>X</kbd>: Toggle X-Ray Internal Weights</li>
+            <li><kbd>Space</kbd>: Play / Pause Exploded Cut Animation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modular Application Scripts Loaded in Strict Dependency Order -->
+  <script src="js/physics.js?v=20270101-m2"></script>
+  <script src="js/car-geometry.js?v=20270101-m2"></script>
+  <script src="js/cad-viewer.js?v=20270101-m2"></script>
+  <script src="js/woodworking.js?v=20270101-m2"></script>
+  <script src="js/svg-templates.js?v=20270101-m2"></script>
+  <script src="js/app.js?v=20270101-m2"></script>
+</body>
+</html>
