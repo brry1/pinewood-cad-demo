@@ -720,8 +720,13 @@ Derby.App = (function () {
     bindUIEvents();
     bindStateSubscribers();
 
-    // 4. Trigger initial physics computation & DOM population
-    store.setState({ woodMass: store.getState().woodMass });
+    // 4. Trigger initial design preset (if default is not 'wedge') & physics computation
+    const defaultSelect = document.getElementById('select-car-design');
+    if (defaultSelect && defaultSelect.value && defaultSelect.value !== 'wedge') {
+      defaultSelect.dispatchEvent(new Event('change'));
+    } else {
+      store.setState({ woodMass: store.getState().woodMass });
+    }
 
     // Expose global app object for Playwright inspection
     window.app = Object.assign(window.app || {}, {
